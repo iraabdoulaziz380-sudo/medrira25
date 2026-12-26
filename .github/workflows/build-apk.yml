@@ -16,6 +16,27 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Find Android project folder
+        id: find
+        run: |
+          if [ -f "gradlew" ]; then
+            echo "dir=." >> "$GITHUB_OUTPUT"
+          elif [ -f "MEDIRA-ANDROID-PROJECT/gradlew" ]; then
+            echo "dir=MEDIRA-ANDROID-PROJECT" >> "$GITHUB_OUTPUT"
+          else
+            FOUND=$(find . -maxdepth 3 -name "gradlew" -print -quit)
+            if [ -n "$FOUND" ]; then
+              echo "dir=$(dirname "$FOUND")" >> "$GITHUB_OUTPUT"
+            elif [ -f "MEDIRA-ANDROID-PROJECT.zip" ]; then
+              unzip -o MEDIRA-ANDROID-PROJECT.zip -d .
+              echo "dir=MEDIRA-ANDROID-PROJECT" >> "$GITHUB_OUTPUT"
+            else
+              echo "ERROR: gradlew not found in repository. Files present:"
+              ls -la
+              exit 1
+            fi
+          fi
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
@@ -34,15 +55,17 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Make gradlew executable
+        working-directory: ${{ steps.find.outputs.dir }}
         run: chmod +x gradlew
 
       - name: Build Debug APK
+        working-directory: ${{ steps.find.outputs.dir }}
         run: ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Upload MEDIRA Debug APK
         uses: actions/upload-artifact@v4
         with:
           name: MEDIRA-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: ${{ steps.find.outputs.dir }}/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
