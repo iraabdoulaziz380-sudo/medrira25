@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "403823181419",
+    "project_id": "continual-chess-rv85f",
+    "storage_bucket": "continual-chess-rv85f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "REPLACE_WITH_YOUR_ANDROID_APP_ID_FROM_FIREBASE_CONSOLE",
+        "android_client_info": {
+          "package_name": "com.medira.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "REPLACE_WITH_DOWNLOADED_ANDROID_API_KEY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,4 @@
+-keep class com.medira.app.domain.model.** { *; }
+-keep class com.medira.app.data.local.** { *; }
+-keepattributes Signature,InnerClasses,EnclosingMethod
+-dontwarn java.lang.invoke.StringConcatFactory
